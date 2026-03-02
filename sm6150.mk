@@ -32,7 +32,8 @@ $(call inherit-product, hardware/qcom-caf/common/common.mk)
 $(call inherit-product, hardware/dolby/dolby.mk)
 
 # Miui-Camera
-$(call inherit-product-if-exists, vendor/xiaomi/sweet2-miuicamera/sweet2-miuicamera-vendor.mk)
+$(call inherit-product-if-exists, vendor/xiaomi/camera/sweet2-camera.mk)
+
 
 # Additional native libraries
 PRODUCT_COPY_FILES += \
