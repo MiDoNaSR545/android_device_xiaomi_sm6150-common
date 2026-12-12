@@ -137,6 +137,12 @@ on property:sys.boot_completed=1
     # Enable ZRAM on boot_complete
     swapon_all /vendor/etc/fstab.zram
 
+    # VM reclaim & watermark tuning
+    write /proc/sys/vm/min_free_kbytes 16384
+    write /proc/sys/vm/watermark_scale_factor 10
+    write /proc/sys/vm/extra_free_kbytes 24576
+    write /proc/sys/vm/swappiness 80
+
 service vendor.pd_mapper /vendor/bin/pd-mapper
     class core
     user system

@@ -269,13 +269,13 @@ esac
     
     # Manipulated Memory Management
     echo 80 > /proc/sys/vm/swappiness
-    echo 15 > /proc/sys/vm/watermark_scale_factor
+    echo 10 > /proc/sys/vm/watermark_scale_factor
     echo 20 > /proc/sys/vm/dirty_ratio
     echo 5 > /proc/sys/vm/dirty_background_ratio
     echo 150 > /proc/sys/vm/dirty_writeback_centisecs
     echo 1500 > /proc/sys/vm/dirty_expire_centisecs
     echo 24576 > /proc/sys/vm/extra_free_kbytes
-    echo 32768 > /proc/sys/vm/min_free_kbytes
+    echo 16384 > /proc/sys/vm/min_free_kbytes
     echo 0 > /proc/sys/vm/overcommit_memory
     echo 80 > /proc/sys/vm/overcommit_ratio
     echo 0 > /proc/sys/vm/oom_kill_allocating_task

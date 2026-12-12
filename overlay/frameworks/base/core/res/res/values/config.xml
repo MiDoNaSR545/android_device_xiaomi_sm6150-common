@@ -307,4 +307,7 @@
 
     <!-- Enable Zram writeback feature to allow unused pages in zram be written to flash. -->
     <bool name="config_zramWriteback">true</bool>
+
+    <!-- Prevent ProcessList/extra_free_kbytes.sh from overriding extra_free_kbytes to 30375 -->
+    <integer name="config_extraFreeKbytesAbsolute">24576</integer>
 </resources>
