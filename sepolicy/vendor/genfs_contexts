@@ -95,3 +95,6 @@ genfscon sysfs /devices/platform/soc/a8c000.i2c/i2c-2/2-0058/rtp u:object_r:sysf
 genfscon sysfs /devices/platform/soc/a8c000.i2c/i2c-2/2-0058/gain u:object_r:sysfs_vibrator:s0
 genfscon sysfs /devices/platform/soc/a8c000.i2c/i2c-2/2-0058/state u:object_r:sysfs_vibrator:s0
 genfscon sysfs /class/qcom-haptics u:object_r:sysfs_vibrator:s0
+
+# Display
+genfscon sysfs /devices/platform/soc/soc:qcom,dsi-display/hbm u:object_r:sysfs_hbm:s0
