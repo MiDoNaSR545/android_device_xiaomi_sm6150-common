@@ -58,3 +58,9 @@ ro.lmk.thrashing_limit_decay=15
 ro.lmk.swap_free_low_percentage=25
 ro.lmk.kill_heaviest_task=false
 activity_manager.max_cached_processes=24
+
+# ART / Dexopt / USAP
+pm.dexopt.bg-dexopt=speed-profile
+dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5
+dalvik.vm.dex2oat-threads=6
+dalvik.vm.usap_pool_enabled=true
