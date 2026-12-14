@@ -45,10 +45,10 @@ case "$soc_id" in
         "355" | "369" | "377" | "380" | "384" )
 
     # Setting b.L scheduler parameters
-    echo 45 > /proc/sys/kernel/sched_downmigrate_boosted
-    echo 65 > /proc/sys/kernel/sched_upmigrate_boosted
-    echo 65 > /proc/sys/kernel/sched_downmigrate
-    echo 85 > /proc/sys/kernel/sched_upmigrate
+    echo 30 > /proc/sys/kernel/sched_downmigrate_boosted
+    echo 50 > /proc/sys/kernel/sched_upmigrate_boosted
+    echo 55 > /proc/sys/kernel/sched_downmigrate
+    echo 75 > /proc/sys/kernel/sched_upmigrate
 
     # setup default governor settings for little cluster
     echo "reflex" > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
@@ -57,7 +57,7 @@ case "$soc_id" in
     echo "reflex" > /sys/devices/system/cpu/cpu6/cpufreq/scaling_governor
 
     # Configure default schedTune value for foreground/top-app
-    echo 1 > /dev/stune/foreground/schedtune.prefer_idle
+    echo 0 > /dev/stune/foreground/schedtune.prefer_idle
     echo 10 > /dev/stune/top-app/schedtune.boost
     echo 1 > /dev/stune/top-app/schedtune.prefer_idle
 
@@ -120,12 +120,12 @@ case "$soc_id" in
     done
 
     # cpuset parameters
-    echo 0-7     > /dev/cpuset/top-app/cpus
-    echo 0-5,7 > /dev/cpuset/foreground/cpus
-    echo 4-5     > /dev/cpuset/background/cpus
-    echo 2-5     > /dev/cpuset/system-background/cpus
-    echo 2-5     > /dev/cpuset/restricted/cpus
-    echo 0-7     > /dev/cpuset/surfaceflinger/cpus
+    echo 0-7 > /dev/cpuset/top-app/cpus
+    echo 0-5 > /dev/cpuset/foreground/cpus
+    echo 4-5 > /dev/cpuset/background/cpus
+    echo 2-5 > /dev/cpuset/system-background/cpus
+    echo 2-5 > /dev/cpuset/restricted/cpus
+    echo 0-7 > /dev/cpuset/surfaceflinger/cpus
 
     # Enable idle state listener
     echo 1 > /sys/class/drm/card0/device/idle_encoder_mask
@@ -140,10 +140,10 @@ case "$soc_id" in
     "365" | "366" )
 
     # Setting b.L scheduler parameters
-    echo 45 > /proc/sys/kernel/sched_downmigrate_boosted
-    echo 65 > /proc/sys/kernel/sched_upmigrate_boosted
-    echo 65 > /proc/sys/kernel/sched_downmigrate
-    echo 85 > /proc/sys/kernel/sched_upmigrate
+    echo 30 > /proc/sys/kernel/sched_downmigrate_boosted
+    echo 50 > /proc/sys/kernel/sched_upmigrate_boosted
+    echo 55 > /proc/sys/kernel/sched_downmigrate
+    echo 75 > /proc/sys/kernel/sched_upmigrate
 
     # setup default governor settings for little cluster
     echo "reflex" > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
@@ -152,7 +152,7 @@ case "$soc_id" in
     echo "reflex" > /sys/devices/system/cpu/cpu6/cpufreq/scaling_governor
 
     # Configure default schedTune value for foreground/top-app
-    echo 1 > /dev/stune/foreground/schedtune.prefer_idle
+    echo 0 > /dev/stune/foreground/schedtune.prefer_idle
     echo 10 > /dev/stune/top-app/schedtune.boost
     echo 1 > /dev/stune/top-app/schedtune.prefer_idle
 
@@ -232,12 +232,12 @@ case "$soc_id" in
     done
 
     # cpuset parameters
-    echo 0-7     > /dev/cpuset/top-app/cpus
-    echo 0-5,7 > /dev/cpuset/foreground/cpus
-    echo 4-5     > /dev/cpuset/background/cpus
-    echo 2-5     > /dev/cpuset/system-background/cpus
-    echo 2-5     > /dev/cpuset/restricted/cpus
-    echo 0-7     > /dev/cpuset/surfaceflinger/cpus
+    echo 0-7 > /dev/cpuset/top-app/cpus
+    echo 0-5 > /dev/cpuset/foreground/cpus
+    echo 4-5 > /dev/cpuset/background/cpus
+    echo 2-5 > /dev/cpuset/system-background/cpus
+    echo 2-5 > /dev/cpuset/restricted/cpus
+    echo 0-7 > /dev/cpuset/surfaceflinger/cpus
 
     # Enable idle state listener
     echo 1 > /sys/class/drm/card0/device/idle_encoder_mask
@@ -258,7 +258,7 @@ esac
     echo 1000000 > /proc/sys/kernel/sched_wakeup_granularity_ns
     echo 250000 > /proc/sys/kernel/sched_migration_cost_ns
     echo 8000000 > /proc/sys/kernel/sched_burst_cache_lifetime
-    echo 2 > /proc/sys/kernel/sched_burst_fork_atavistic
+    echo 0 > /proc/sys/kernel/sched_burst_fork_atavistic
     echo 12 > /proc/sys/kernel/sched_burst_penalty_offset
     echo 750 > /proc/sys/kernel/sched_burst_penalty_scale
     echo 1 > /proc/sys/kernel/sched_burst_smoothness_long
@@ -266,6 +266,17 @@ esac
     echo 980000 > /proc/sys/kernel/sched_rt_runtime_us
     echo 1000000 > /proc/sys/kernel/sched_rt_period_us
     echo 50 > /proc/sys/kernel/sched_rr_timeslice_ms
+
+    # Configure cpuctl CPU share hierarchy
+    echo 5120 > /dev/cpuctl/top-app/cpu.shares
+    echo 2048 > /dev/cpuctl/system/cpu.shares
+    echo 2048 > /dev/cpuctl/camera-daemon/cpu.shares
+    echo 2048 > /dev/cpuctl/nnapi-hal/cpu.shares
+    echo 2048 > /dev/cpuctl/rt/cpu.shares
+    echo 1024 > /dev/cpuctl/foreground/cpu.shares
+    echo 204  > /dev/cpuctl/system-background/cpu.shares
+    echo 52   > /dev/cpuctl/background/cpu.shares
+    echo 52   > /dev/cpuctl/dex2oat/cpu.shares
     
     # Manipulated Memory Management
     echo 80 > /proc/sys/vm/swappiness
@@ -292,6 +303,7 @@ function configure_read_ahead_kb_values() {
         [ -e "$blk/queue/read_ahead_kb" ] || continue
         echo $read_ahead > $blk/queue/read_ahead_kb
         echo $nr_requests > $blk/queue/nr_requests
+        echo 0 > $blk/queue/iostats
     done
 }
 
