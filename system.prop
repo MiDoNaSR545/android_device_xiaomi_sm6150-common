@@ -64,3 +64,6 @@ pm.dexopt.bg-dexopt=speed-profile
 dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5
 dalvik.vm.dex2oat-threads=6
 dalvik.vm.usap_pool_enabled=true
+
+# Pin camera app in RAM (PinnerService)
+persist.device_config.runtime_native_boot.pin_camera=true
