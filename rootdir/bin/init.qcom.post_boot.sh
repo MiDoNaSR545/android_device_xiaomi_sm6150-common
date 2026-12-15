@@ -309,6 +309,17 @@ function configure_read_ahead_kb_values() {
 
 configure_read_ahead_kb_values
 
+# Move SurfaceFlinger and HWC threads into surfaceflinger cpuset + top-app stune/cpuctl
+for proc in surfaceflinger android.hardware.graphics.composer@2.4-service; do
+    for pid in $(pidof "$proc"); do
+        for tid in /proc/"$pid"/task/*; do
+            tid=${tid##*/}
+            echo "$tid" > /dev/cpuset/surfaceflinger/tasks 2>/dev/null
+            echo "$tid" > /dev/stune/top-app/tasks 2>/dev/null
+            echo "$tid" > /dev/cpuctl/top-app/tasks 2>/dev/null
+        done
+    done
+done
 
 # Enable PowerHAL hint processing
 setprop vendor.powerhal.init 1
